@@ -32,6 +32,12 @@ Session network.
 - GitHub Actions workflow: Python tests on 3.12 and 3.13, lint, sidecar typecheck, hygiene and
   secret scanning, dependency audits.
 
+### Changed
+
+- All runtime messages are in English: CLI help and output, log messages, exception texts and the
+  default replies in `config/autoreply.yml` and `config/welcome.yml`. Code comments and docstrings
+  in older modules are unchanged.
+
 ### Security
 
 - No secrets or personal data are tracked in the repository. Local test artifacts (a throwaway

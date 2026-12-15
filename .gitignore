@@ -13,7 +13,10 @@
 *.p12
 *.pfx
 secrets.yml
+secrets.yaml
+secrets.*
 config/secrets.yml
+*.secret
 *.pw
 token
 *.token
@@ -22,6 +25,8 @@ vault.pw
 **/vault.json
 **/vault.pw
 **/token
+**/data/vault*
+.envrc
 
 # --- Local runtime data (databases, logs, vaults) ---------------------------
 data/*
