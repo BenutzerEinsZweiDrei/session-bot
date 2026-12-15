@@ -15,7 +15,7 @@
     "session-web": "git+https://github.com/portbuster1337/session-web.git#cca59ffef5c33505198629cb833fb516a50f6309"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
