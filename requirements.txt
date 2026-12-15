@@ -1,0 +1,14 @@
+# Runtime dependencies for SessionBot.
+# Versions are pinned for reproducibility; see docs/INSTALLATION.md for Termux notes.
+
+# Legacy session-python transport (python main.py run / send / poll)
+session-python==1.0.5
+
+# Async HTTP client for the session-sidecar bridge (session_api/)
+httpx>=0.27,<1.0
+
+# YAML configuration files
+PyYAML>=6.0
+
+# IANA time zone database (for zoneinfo on systems without tzdata)
+tzdata>=2024.1

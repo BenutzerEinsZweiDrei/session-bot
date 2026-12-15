@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# SessionBot .gitignore
+# Anything that can contain account secrets, personal messages or contact
+# data must never be committed. When in doubt, ignore it.
+# ---------------------------------------------------------------------------
+
+# --- Secrets & credentials ---------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.yml
+config/secrets.yml
+*.pw
+token
+*.token
+vault.json
+vault.pw
+**/vault.json
+**/vault.pw
+**/token
+
+# --- Local runtime data (databases, logs, vaults) ---------------------------
+data/*
+!data/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+logs/
+session-sidecar/data/
+session-sidecar/.session-data/
+
+# --- Personal configuration (copy from *.example.* and edit locally) -------
+# Operator files with real session IDs: copy the *.example.yml templates.
+config/permissions.yml
+config/groups.yml
+config/local/
+config/*.local.yml
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Node.js (session-sidecar) -----------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# --- Editors / OS ------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Build / scratch -----------------------------------------------------------
+tmp/
+*.tmp
+*.bak
