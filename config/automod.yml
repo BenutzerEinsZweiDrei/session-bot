@@ -1,0 +1,13 @@
+# Automoderation. Verstoesse werden per Direktnachricht an den Absender gemeldet.
+# Fremde Nachrichten koennen nicht entfernt werden (siehe modules/automod/plugin.py).
+automod:
+  enabled: true
+  flood:
+    max_messages: 5
+    window_seconds: 10
+  repeated:
+    max_repeats: 3
+    window_seconds: 60
+  keywords: []
+  regex_patterns: []
+  exempt_users: []

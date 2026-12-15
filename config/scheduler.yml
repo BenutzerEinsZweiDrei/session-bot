@@ -1,0 +1,4 @@
+# Scheduler-Modul. Jobs liegen in SQLite (data/bot.db),
+# Verwaltung via: python main.py schedule add|list|remove
+scheduler:
+  enabled: true

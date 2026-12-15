@@ -1,0 +1,8 @@
+# Ruhezeiten: unterdrueckt Autoreply/Welcome, optional Away-Nachricht.
+nightmode:
+  enabled: true
+  quiet_start: "22:00"
+  quiet_end: "07:00"
+  timezone: "Europe/Berlin"   # optional, sonst bot.timezone
+  away_message: ""            # leer = still
+  exempt_users: []

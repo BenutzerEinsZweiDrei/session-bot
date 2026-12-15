@@ -1,0 +1,17 @@
+# Kern-Konfiguration des Bots
+bot:
+  name: SessionBot
+  timezone: Europe/Berlin
+  poll_interval_seconds: 5
+  proxy: ""  # z.B. socks5h://user:pass@host:port — leer = direkt
+
+# Session-Zugangsdaten NICHT hier ablegen.
+# Das Mnemonic wird ueber die Umgebungsvariable SESSION_MNEMONIC gelesen
+# (oder ueber config/secrets.yml, die per .gitignore ausgeschlossen ist).
+
+modules:
+  automod: true
+  welcome: true
+  autoreply: true
+  nightmode: true
+  scheduler: true

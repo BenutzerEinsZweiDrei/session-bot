@@ -1,0 +1,10 @@
+# Gruppen-spezifische Einstellungen (Session-ID der Gruppe -> Optionen)
+# HINWEIS: session-python unterstuetzt KEINE Gruppenverwaltung/-abfrage.
+# Gruppen-IDs muessen manuell eingetragen werden.
+groups: {}
+# Beispiel:
+# "05xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":
+#   name: "Beispielgruppe"
+#   automod: true
+#   welcome: true
+#   nightmode: true

@@ -1,0 +1,8 @@
+# Schluesselwort-/Regex-Antworten. Regeln werden in Reihenfolge geprueft.
+autoreply:
+  enabled: true
+  rules:
+    - match: keyword
+      pattern: "hallo"
+      reply: "Hallo! Wie kann ich dir helfen?"
+      case_sensitive: false
