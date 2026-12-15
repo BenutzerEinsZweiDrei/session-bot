@@ -85,7 +85,7 @@ class TestLegacyAutoreply(IntegrationTestBase):
             await mgr.start_all()
             await mgr.bus.emit(msg_event("hallo bot"))
             await asyncio.sleep(0.1)
-            self.assertTrue(any(AUTHOR == cid and "Hallo" in text for cid, text in self.session.sent), f"sent={self.session.sent}")
+            self.assertTrue(any(AUTHOR == cid and "Hello" in text for cid, text in self.session.sent), f"sent={self.session.sent}")
             await mgr.stop_all()
         asyncio.run(run())
 

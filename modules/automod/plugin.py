@@ -63,5 +63,5 @@ class Plugin:
         if reason is None:
             return
 
-        self.ctx.logger.info("Automod: %s von %s...", reason, sender[:8])
-        self.ctx.send(sender, f"Bitte beachte die Regeln ({reason}).")
+        self.ctx.logger.info("automod: %s by %s...", reason, sender[:8])
+        self.ctx.send(sender, f"Please follow the rules ({reason}).")

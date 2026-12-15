@@ -38,16 +38,16 @@ class Plugin(BasePlugin):
             return
 
         if cmd == "help":
-            await self._reply(conversation, "Befehle: !help, !ping, !status (ab Rolle admin)")
+            await self._reply(conversation, "Commands: !help, !ping, !status (admin role required)")
         elif cmd == "ping":
             await self._reply(conversation, "pong")
         elif cmd == "status":
             if not self.context.permissions.has(author, "admin"):
-                await self._reply(conversation, "Keine Berechtigung (benoetigt: admin).")
+                await self._reply(conversation, "Permission denied (required: admin).")
                 return
             status = await self.context.session.get_status() if self.context.session else None
             net = getattr(status, "net_status", "unknown") if status else "no-session"
-            await self._reply(conversation, f"Bot laeuft. net_status={net}")
+            await self._reply(conversation, f"Bot is running. net_status={net}")
         # unknown commands are ignored on purpose
 
     async def _reply(self, conversation_id: str, text: str) -> None:

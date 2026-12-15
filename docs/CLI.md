@@ -1,7 +1,7 @@
 # CLI reference
 
 All commands are run as `python main.py <command>` (or `.venv/bin/python main.py …`).
-Messages printed by the bot are in German; this document is in English.
+All messages printed by the bot, the plugins and the sidecar are in English.
 
 ## Plugin commands (framework, no network needed)
 

@@ -2,34 +2,34 @@ import asyncio
 from session_api import Session
 
 async def main():
-    session_id = input("Session-ID des zweiten Kontos: ").strip()
+    session_id = input("Session ID of the second account: ").strip()
 
     if not session_id:
-        print("Keine Session-ID eingegeben.")
+        print("No session ID entered.")
         return
 
     async with Session() as s:
-        print("\nVerbinde mit Session ...")
+        print("\nConnecting to Session ...")
         status = await s.get_status()
         print(f"Status: {status.net_status}")
 
         if not status.connected:
             status = await s.connect()
 
-        print("\nTestnachricht:")
-        message = "Hallo! Das ist ein Test unserer Session-Python-API."
+        print("\nTest message:")
+        message = "Hello! This is a test of our Session Python API."
 
         print(message)
-        confirm = input("\nNachricht senden? (ja/nein): ").strip().lower()
+        confirm = input("\nSend the message? (yes/no): ").strip().lower()
 
-        if confirm != "ja":
-            print("Versand abgebrochen.")
+        if confirm not in ("yes", "y"):
+            print("Send cancelled.")
             return
 
         result = await s.send_message(session_id, message)
-        print(f"\nNachricht lokal angenommen: {result}")
+        print(f"\nMessage accepted locally: {result}")
 
-        print("\nWarte 60 Sekunden auf eingehende Events ...")
+        print("\nWaiting 60 seconds for incoming events ...")
 
         def on_event(event):
             print(f"\n[EVENT] {event.type}")
@@ -43,6 +43,6 @@ async def main():
         finally:
             await sub.close()
 
-        print("\nTest beendet.")
+        print("\nTest finished.")
 
 asyncio.run(main())

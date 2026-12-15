@@ -60,8 +60,8 @@ Use the pull request template. A good pull request:
 - asyncio for new code. Blocking work goes through `asyncio.to_thread`.
 - Plugins must not log message text or full session IDs.
 - Error messages should name the file, key or plugin and say what to do.
-- Comments in the code may be German (the existing codebase uses German comments and runtime
-  messages). New documentation is written in English.
+- Runtime messages (CLI output, logs, exceptions, default replies) are in English. Code comments
+  and docstrings in older modules are still German; new ones should be English.
 
 ## Writing plugins
 

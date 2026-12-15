@@ -25,7 +25,7 @@ def _ctx(storage: Storage, configs: dict, send_fn) -> PluginContext:
     return ctx
 
 
-@unittest.skipUnless(SESSION_PYTHON_OK, f"session-python nicht importierbar: {IMPORT_ERROR}")
+@unittest.skipUnless(SESSION_PYTHON_OK, f"session-python not importable: {IMPORT_ERROR}")
 class BotPipelineTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

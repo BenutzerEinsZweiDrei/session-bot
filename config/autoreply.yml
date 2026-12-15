@@ -4,5 +4,5 @@ autoreply:
   rules:
     - match: keyword
       pattern: "hallo"
-      reply: "Hallo! Wie kann ich dir helfen?"
+      reply: "Hello! How can I help you?"
       case_sensitive: false

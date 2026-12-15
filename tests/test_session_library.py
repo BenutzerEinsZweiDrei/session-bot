@@ -101,7 +101,7 @@ def make_account(net: FakeStorageNodes, name: str) -> Session:
     return s
 
 
-@unittest.skipUnless(SESSION_PYTHON_OK, f"session-python nicht importierbar: {IMPORT_ERROR}")
+@unittest.skipUnless(SESSION_PYTHON_OK, f"session-python not importable: {IMPORT_ERROR}")
 class SessionPythonFunctionTests(unittest.TestCase):
     def setUp(self) -> None:
         self.net = FakeStorageNodes()

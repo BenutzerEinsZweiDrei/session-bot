@@ -57,13 +57,13 @@ class PluginContext:
 
     def send(self, to: str, text: str) -> bool:
         if self._send_fn is None:
-            self.logger.warning("send() ohne verbundenen Client aufgerufen (to=%s)", to)
+            self.logger.warning("send() called without a connected client (to=%s)", to)
             return False
         try:
             self._send_fn(to, text)
             return True
         except Exception:
-            self.logger.exception("Senden an %s fehlgeschlagen", to)
+            self.logger.exception("sending to %s failed", to)
             return False
 
 
@@ -95,7 +95,7 @@ class PluginManager:
     def load(self) -> None:
         for name in self.available_modules():
             if not self.is_enabled(name):
-                logger.info("Modul %s deaktiviert - uebersprungen", name)
+                logger.info("module %s disabled - skipped", name)
                 continue
             try:
                 module = importlib.import_module(f"modules.{name}.plugin")
@@ -104,9 +104,9 @@ class PluginManager:
                 if hasattr(plugin, "on_start"):
                     plugin.on_start()
                 self.plugins[name] = plugin
-                logger.info("Modul %s geladen", name)
+                logger.info("module %s loaded", name)
             except Exception:
-                logger.exception("Modul %s konnte nicht geladen werden", name)
+                logger.exception("module %s could not be loaded", name)
 
     def stop(self) -> None:
         for name, plugin in self.plugins.items():
@@ -114,7 +114,7 @@ class PluginManager:
                 if hasattr(plugin, "on_stop"):
                     plugin.on_stop()
             except Exception:
-                logger.exception("Fehler beim Stoppen von Modul %s", name)
+                logger.exception("error while stopping module %s", name)
 
     def dispatch(self, msg: dict[str, Any]) -> None:
         for name, plugin in self.plugins.items():
@@ -124,7 +124,7 @@ class PluginManager:
             try:
                 handler(msg)
             except Exception:
-                logger.exception("Fehler in Modul %s bei Nachricht %s", name, msg.get("hash"))
+                logger.exception("error in module %s for message %s", name, msg.get("hash"))
 
     def tick(self) -> None:
         """Ruft tick() aller Plugins auf (z.B. Scheduler). Fehler werden geloggt."""
@@ -135,7 +135,7 @@ class PluginManager:
             try:
                 tick()
             except Exception:
-                logger.exception("Fehler in tick() von Modul %s", name)
+                logger.exception("error in tick() of module %s", name)
 
     def status(self) -> list[dict[str, Any]]:
         result = []

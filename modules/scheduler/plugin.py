@@ -35,7 +35,7 @@ class Plugin:
         try:
             due = get_due_jobs(self.ctx.storage, now, self.ctx.timezone)
         except Exception:
-            self.ctx.logger.exception("Scheduler: Fehler beim Ermitteln faelliger Jobs")
+            self.ctx.logger.exception("scheduler: failed to determine due jobs")
             return
         for job in due:
             target = job.get("target")
@@ -44,6 +44,6 @@ class Plugin:
                 continue
             if self.ctx.send(target, body):
                 self.ctx.storage.mark_scheduled_run(int(job["id"]), now)
-                self.ctx.logger.info("Scheduler: Job %s an %s gesendet", job.get("id"), target)
+                self.ctx.logger.info("scheduler: job %s sent to %s", job.get("id"), target)
             else:
-                self.ctx.logger.warning("Scheduler: Job %s an %s fehlgeschlagen", job.get("id"), target)
+                self.ctx.logger.warning("scheduler: job %s to %s failed", job.get("id"), target)

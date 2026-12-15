@@ -37,7 +37,7 @@ class Plugin:
                 else:
                     self.rules.append(("keyword", str(rule["pattern"]), rule.get("reply", ""), rule.get("case_sensitive", False)))
             except (re.error, KeyError) as exc:
-                self.ctx.logger.warning("Autoreply: ungueltige Regel %r: %s", rule, exc)
+                self.ctx.logger.warning("autoreply: invalid rule %r: %s", rule, exc)
 
     def _match(self, body: str) -> str | None:
         for rule in self.rules:

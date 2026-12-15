@@ -43,6 +43,6 @@ class Plugin:
             return
         if self.ctx.send(sender, self.message):
             self.ctx.storage.mark_user_seen(sender, welcomed=True)
-            self.ctx.logger.info("Welcome: Begruessung an %s gesendet", sender)
+            self.ctx.logger.info("welcome: greeting sent to %s", sender)
         else:
             self.ctx.storage.mark_user_seen(sender, welcomed=False)

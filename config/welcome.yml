@@ -2,4 +2,4 @@
 # EINSCHRAENKUNG: echte Gruppen-Beitritte koennen nicht erkannt werden.
 welcome:
   enabled: true
-  message: "Willkommen! Ich bin der SessionBot. Wie kann ich dir helfen?"
+  message: "Welcome! I am SessionBot. How can I help you?"

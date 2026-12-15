@@ -47,21 +47,21 @@ class SessionBotClient:
             return
         if not self.mnemonic:
             raise RuntimeError(
-                "Kein Mnemonic gesetzt. Umgebungsvariable SESSION_MNEMONIC setzen "
+                "No mnemonic set. Set the SESSION_MNEMONIC environment variable "
                 "oder config/secrets.yml verwenden. Siehe README.md."
             )
         try:
             from session_python import Session, Poller
         except ImportError as exc:
             raise RuntimeError(
-                "session-python ist nicht installiert. 'pip install -r requirements.txt' ausfuehren."
+                "session-python is not installed. Run 'pip install -r requirements.txt'."
             ) from exc
 
         proxy = self.config.proxy or os.environ.get("SESSION_PROXY") or None
         self._session = Session(proxy=proxy)
         self._session.set_mnemonic(self.mnemonic, display_name=self.config.name)
         self._poller = Poller(self._session)
-        logger.info("Verbunden als Session-ID %s", self._session.get_session_id())
+        logger.info("connected as session id %s", self._session.get_session_id())
 
     @property
     def session_id(self) -> Optional[str]:
@@ -110,7 +110,7 @@ class SessionBotClient:
         on_cycle: Optional[Callable[[], None]] = None,
     ) -> None:
         self._require_connection()
-        logger.info("Polling gestartet (Intervall: %ss)", self.config.poll_interval_seconds)
+        logger.info("polling started (interval: %ss)", self.config.poll_interval_seconds)
         backoff = self.config.poll_interval_seconds
         try:
             while not self._stop.is_set():
@@ -121,10 +121,10 @@ class SessionBotClient:
                         try:
                             on_cycle()
                         except Exception:
-                            logger.exception("Fehler in on_cycle-Callback")
+                            logger.exception("error in on_cycle callback")
                     backoff = self.config.poll_interval_seconds
                 except Exception:
-                    logger.exception("Fehler beim Pollen - Reconnect in %ss", backoff)
+                    logger.exception("polling failed - reconnect in %ss", backoff)
                     self._stop.wait(backoff)
                     backoff = min(backoff * 2, 60)
                     self._reset_connection()
@@ -146,14 +146,14 @@ class SessionBotClient:
             try:
                 self.connect()
             except Exception:
-                logger.exception("Reconnect fehlgeschlagen")
+                logger.exception("reconnect failed")
 
     def close(self) -> None:
         if self._session is not None:
             try:
                 self._session.close()
             except Exception:
-                logger.exception("Fehler beim Schliessen der Session")
+                logger.exception("error while closing the session")
             self._session = None
             self._poller = None
 
