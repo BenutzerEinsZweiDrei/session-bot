@@ -1,0 +1,2 @@
+# Message counters; flushed into the SQLite meta table every `flush_seconds`.
+flush_seconds: 300

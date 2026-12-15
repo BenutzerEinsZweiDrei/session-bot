@@ -1,0 +1,7 @@
+# Beispiel-Plugin: loggt jedes empfangene Event auf INFO.
+log_events:
+  - message_received
+  - message_sent
+  - connected
+  - disconnected
+  - status_changed

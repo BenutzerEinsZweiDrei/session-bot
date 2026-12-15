@@ -1,0 +1,21 @@
+# Plugin-Freigaben. Reihenfolge spielt keine Rolle (Start: priority, dann Name).
+# enable/disable per CLI schreibt in die SQLite-Datenbank (module_overrides,
+# key "plugin:<name>") und ueberschreibt diese Datei NICHT.
+# Verteilung: niedrigere priority startet frueher.
+plugins:
+  autoreply:
+    enabled: true
+  automod:
+    enabled: true
+  scheduler:
+    enabled: true
+  nightmode:
+    enabled: true
+  welcome:
+    enabled: true
+  commands:
+    enabled: true
+  statistics:
+    enabled: false
+  example_logger:
+    enabled: true

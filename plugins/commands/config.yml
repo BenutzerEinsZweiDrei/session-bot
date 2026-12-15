@@ -1,0 +1,2 @@
+# Built-in chat commands. Permissions are checked against config/permissions.yml.
+prefix: "!"

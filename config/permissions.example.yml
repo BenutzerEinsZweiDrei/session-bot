@@ -1,0 +1,14 @@
+# Rollen fuer den internen Kommando-/Plugin-Check.
+# HINWEIS: Das ist KEINE kryptografisch abgesicherte Session-Identitaet.
+# Trage nur Session-IDs (66 Hex-Zeichen, "05..."/"03...") ein, denen du vertraust.
+# Rolle        Rang (hoeher = mehr Rechte)
+#   owner      4
+#   admin      3
+#   trusted    2
+#   user       1  (Standard fuer alle nicht gelisteten IDs)
+#   blocked    0  (immer abgelehnt, auch fuer owner)
+
+owner: []
+admin: []
+trusted: []
+blocked: []
