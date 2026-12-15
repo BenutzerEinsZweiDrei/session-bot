@@ -98,6 +98,9 @@ def check_file(path: Path) -> list[str]:
             value = match.group(3) or match.group(4) or ""
             if PLACEHOLDER.search(value) or value.lower() in {"true", "false", "none", "null"}:
                 continue
+            # shell/env expansions and references are not literals
+            if "$" in value or value.startswith(("os.environ", "process.env", "getenv")):
+                continue
             findings.append(f"{name}:{lineno}: literal value assigned to '{match.group(1)}'")
         if PHRASE.search(line) and re.search(r"(?i)mnemonic|recovery|seed phrase|recovery password", line):
             findings.append(f"{name}:{lineno}: possible recovery phrase (13 plain words on one line)")
