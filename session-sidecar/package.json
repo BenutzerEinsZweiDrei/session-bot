@@ -1,0 +1,22 @@
+{
+  "name": "session-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local HTTP bridge between the Python bot and the Session Web (portbuster1337/session-web) client",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node --import tsx src/server.ts",
+    "check": "node node_modules/typescript/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "session-web": "git+https://github.com/portbuster1337/session-web.git#cca59ffef5c33505198629cb833fb516a50f6309"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

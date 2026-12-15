@@ -1,0 +1,7 @@
+# Sidecar runtime data: vault, token and password. NEVER commit.
+node_modules/
+data/
+dist/
+*.log
+.session-data/
+npm-debug.log*
